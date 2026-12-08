@@ -1,0 +1,6 @@
+/* Floating "free audit" pill, shared by every page */
+.audit-pill { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; background: var(--tag, #FFD23F); color: #16181D; border: 2px solid #16181D; border-radius: 999px; padding: 11px 18px; font: 600 15px/1 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; text-decoration: none; box-shadow: 3px 3px 0 #16181D; transition: transform .12s, box-shadow .12s; white-space: nowrap; }
+.audit-pill:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #16181D; }
+.audit-pill small { font: 500 11px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; background: #16181D; color: #FFD23F; padding: 4px 6px; border-radius: 6px; }
+@media (max-width: 640px) { .audit-pill { right: 12px; bottom: 12px; padding: 10px 15px; font-size: 14px; } }
+@media print { .audit-pill { display: none; } }

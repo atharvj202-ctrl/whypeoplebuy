@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=1">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<title>Free audit: why aren't people buying? · Why People Buy</title>
+<meta name="description" content="Tell me about your brand, and I'll send back the 3 things most likely stopping people from buying, and what to fix first. Free, no call needed.">
+<link rel="canonical" href="https://whypeoplebuy.xyz/free-audit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why People Buy">
+<meta property="og:url" content="https://whypeoplebuy.xyz/free-audit/">
+<meta property="og:title" content="Free audit: why aren't people buying?">
+<meta property="og:description" content="The 3 things most likely stopping people from buying from your brand, and what to fix first. Free.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/research/research.css">
+<style>
+.fa-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: start; }
+@media (max-width: 900px) { .fa-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.fa-form fieldset { min-width: 0; }
+.fa-grid > * { min-width: 0; }
+.fa-form { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 4vw, 36px); box-shadow: 6px 6px 0 var(--ink); }
+.fa-form fieldset { border: 0; padding: 0; margin: 0 0 26px; }
+.fa-form legend, .fa-form label.q { display: block; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; margin-bottom: 4px; padding: 0; }
+.fa-form .hint { display: block; font-size: 14.5px; color: var(--muted); margin-bottom: 12px; }
+.fa-form .req { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-left: 6px; font-weight: 500; }
+.fa-form input[type=text], .fa-form select, .fa-form textarea { width: 100%; font: 400 16.5px/1.4 var(--sans); color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px; transition: border-color .12s; }
+.fa-form input[type=text]:focus, .fa-form select:focus, .fa-form textarea:focus { outline: none; border-color: var(--ink); }
+.fa-form textarea { min-height: 96px; resize: vertical; }
+.fa-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .fa-form .two { grid-template-columns: 1fr; } }
+.fa-form .two > div { margin-bottom: 0; }
+.chips { display: grid; gap: 10px; }
+.chip { position: relative; display: block; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: block; border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px 12px 46px; background: var(--paper); transition: border-color .12s, background .12s; }
+.chip span::before { content: ""; position: absolute; left: 15px; top: 15px; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 5px; background: #fff; }
+.chip b { display: block; font-size: 16.5px; }
+.chip em { display: block; font-style: normal; font-size: 14.5px; color: var(--muted); }
+.chip input:checked + span { border-color: var(--ink); background: var(--tag-soft); }
+.chip input:checked + span::before { background: var(--ink); box-shadow: inset 0 0 0 3px #fff; }
+.chip input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.fa-form .err { display: none; color: #A1261B; font-size: 14.5px; margin-top: 8px; font-weight: 600; }
+.fa-form .show { display: block; }
+.fa-form .send { width: 100%; background: var(--tag); color: var(--ink); border-color: var(--ink); font-size: 17px; padding: 15px 22px; }
+.fa-form .small { font-size: 14px; color: var(--muted); margin: 12px 0 0; text-align: center; }
+.fa-side h3 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 14px; }
+.fa-side .get { list-style: none; padding: 0; margin: 0 0 30px; }
+.fa-side .get li { border-top: 2px solid var(--ink); padding: 14px 0 16px; }
+.fa-side .get b { display: block; font-size: 17px; }
+.fa-side .get span { color: var(--body); font-size: 15.5px; }
+.fa-side details { border-top: 1px solid var(--line); padding: 14px 0; }
+.fa-side summary { font-weight: 600; cursor: pointer; }
+.fa-side details p { margin: 8px 0 0; color: var(--body); font-size: 15.5px; }
+.r-hero .lede { max-width: 640px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="/"><b>Why People Buy</b><span>by Atharv Joshi</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#services">Services</a>
+      <a href="/#work">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/free-audit/" aria-current="page">Free audit</a>
+      <a class="btn" href="https://wa.me/919763139329?text=Hi%20Atharv%2C%20I%20found%20Why%20People%20Buy%20and%20I%27d%20like%20to%20chat%20about%20my%20brand." target="_blank" rel="noopener">Drop a hi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="r-hero">
+    <div class="wrap">
+      <span class="eyebrow">FREE AUDIT · NO CALL NEEDED</span>
+      <h1>Why aren’t people <mark>buying?</mark></h1>
+      <p class="lede">Tell me about your brand in under 2 minutes. I’ll look at it properly and send back the 3 things most likely stopping people from buying, and what to fix first. Free. No card, no “trial”, no 45-minute discovery call about your discovery call.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap fa-grid">
+      <form class="fa-form" id="fa" novalidate>
+        <fieldset>
+          <legend>What should I look at?<span class="req">Pick any</span></legend>
+          <span class="hint">Choose as many as you like. I won’t judge. Out loud.</span>
+          <div class="chips" id="areas">
+            <label class="chip"><input type="checkbox" name="area" value="Instagram account audit"><span><b>Instagram account</b><em>Lots of posting, not much buying. Let’s see why.</em></span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Content fixes"><span><b>Content fixes</b><em>Your posts look nice. Your sales look… shy.</em></span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Brand positioning check"><span><b>Brand positioning</b><em>You sound exactly like your competitors. They sound like you too.</em></span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Website check"><span><b>Website</b><em>People visit, people leave, nobody explains.</em></span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Founder personal brand"><span><b>Founder personal brand</b><em>You are the brand. Your Instagram doesn’t know that yet.</em></span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Not sure, tell me what's broken"><span><b>No idea, just tell me what’s broken</b><em>Honestly the most popular option.</em></span></label>
+          </div>
+          <p class="err" id="e-area">Pick at least one. Even “no idea” counts.</p>
+        </fieldset>
+
+        <fieldset class="two">
+          <div>
+            <label class="q" for="name">Your name<span class="req">Required</span></label>
+            <input type="text" id="name" autocomplete="name" placeholder="So I know who to thank">
+            <p class="err" id="e-name">I need something to call you.</p>
+          </div>
+          <div>
+            <label class="q" for="brand">Brand name<span class="req">Required</span></label>
+            <input type="text" id="brand" autocomplete="organization" placeholder="The one you’re proud of">
+            <p class="err" id="e-brand">Can’t audit a mystery brand.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <label class="q" for="link">Where can I find you?<span class="req">Required</span></label>
+          <span class="hint">Instagram handle, website, or both.</span>
+          <input type="text" id="link" placeholder="@yourbrand or yourbrand.com">
+          <p class="err" id="e-link">I’m good, but not psychic.</p>
+        </fieldset>
+
+        <fieldset class="two">
+          <div>
+            <label class="q" for="industry">Industry<span class="req">Required</span></label>
+            <select id="industry">
+              <option value="">Pick one</option>
+              <option>Food, snacks &amp; beverages</option>
+              <option>Health, fitness &amp; nutrition</option>
+              <option>Beauty &amp; personal care</option>
+              <option>Fashion &amp; apparel</option>
+              <option>Home &amp; lifestyle</option>
+              <option>Pets</option>
+              <option>Real estate</option>
+              <option>Restaurants &amp; cafés</option>
+              <option>Consumer tech &amp; apps</option>
+              <option>Events &amp; experiences</option>
+              <option>Personal brand / creator</option>
+              <option>Something else entirely</option>
+            </select>
+            <p class="err" id="e-industry">Pick the closest one. Nobody fits perfectly.</p>
+          </div>
+          <div>
+            <label class="q" for="stage">Where are you at?</label>
+            <select id="stage">
+              <option value="">Pick one</option>
+              <option>Not launched yet</option>
+              <option>Just launched (be gentle)</option>
+              <option>Growing, but stuck</option>
+              <option>Established, but everyone copied us</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="two">
+          <div>
+            <label class="q" for="market">Main market</label>
+            <select id="market">
+              <option value="">Pick one</option>
+              <option>India</option>
+              <option>UAE</option>
+              <option>India and UAE</option>
+              <option>Somewhere else</option>
+            </select>
+          </div>
+          <div>
+            <label class="q" for="niche">Your niche, in a few words</label>
+            <input type="text" id="niche" placeholder="e.g. premium protein snacks">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <label class="q" for="pain">What’s annoying you most?</label>
+          <span class="hint">Optional, but the more honest, the more useful the audit.</span>
+          <textarea id="pain" placeholder="e.g. 10K followers, 3 sales a month. Please explain."></textarea>
+        </fieldset>
+
+        <button class="btn send" type="submit">Send my audit request on WhatsApp</button>
+        <p class="small">Opens WhatsApp with your answers filled in. You just hit send.</p>
+      </form>
+
+      <aside class="fa-side">
+        <h3>What you get</h3>
+        <ul class="get">
+          <li><b>A short written audit</b><span>Sent on WhatsApp, written for your brand, not copy-pasted from a template.</span></li>
+          <li><b>3 things stopping people from buying</b><span>Ranked by how much they’re probably costing you.</span></li>
+          <li><b>What to fix first</b><span>Specific enough that your team can start this week, with or without me.</span></li>
+        </ul>
+        <h3>Fair questions</h3>
+        <details><summary>Is it actually free?</summary><p>Yes. No card, no catch hidden in size-8 font. Worst case, you get three useful fixes for nothing.</p></details>
+        <details><summary>So what’s the catch?</summary><p>If you like how I think, you might hire me. That’s the whole evil plan.</p></details>
+        <details><summary>How is this different from your paid audit?</summary><p>This is the quick X-ray. The paid Brand &amp; Content Audit is the full scan: audience, competitors, content and a fix plan. Start here, decide later.</p></details>
+        <details><summary>Will you spam me after?</summary><p>No. I’ll send your audit and maybe one follow-up. I have a job and a life, mostly.</p></details>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Rather just talk?</h2>
+    <p>Also fine. Drop a “hi” on WhatsApp and we’ll set up a free 30-minute call.</p>
+    <div class="row">
+      <a class="btn" href="https://wa.me/919763139329?text=Hi%20Atharv%2C%20I%20found%20Why%20People%20Buy%20and%20I%27d%20like%20to%20chat%20about%20my%20brand." target="_blank" rel="noopener">Drop a hi on WhatsApp</a>
+      <a class="btn alt" href="/#work">See the work first</a>
+    </div>
+    <div class="foot">
+      <span>© 2026 Why People Buy · Atharv Joshi</span>
+      <span>Dubai, UAE · <a href="/">whypeoplebuy.xyz</a></span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var NUM = '919763139329';
+  var PAGES = {
+    'home': 'Homepage', 'research': 'Research page', 'genz-travel': 'Gen Z travel breakdown',
+    'linkedin-case': 'LinkedIn company page case', 'dry-fruits-case': 'Dry fruits case',
+    'plant-protein-case': 'Plant protein case', 'events-case': 'Events platform case',
+    'pet-fashion-case': 'Pet fashion case', 'instagram': 'Instagram', 'linkedin': 'LinkedIn'
+  };
+  var params = new URLSearchParams(location.search);
+  var from = params.get('from') || params.get('utm_source') || '';
+  var fromLabel = PAGES[from] || from || 'Direct link';
+  var f = document.getElementById('fa');
+  var $ = function (id) { return document.getElementById(id); };
+  function val(id) { return ($(id).value || '').trim(); }
+  function flag(id, bad) { $('e-' + id).classList.toggle('show', bad); return bad; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var areas = Array.prototype.map.call(f.querySelectorAll('input[name=area]:checked'), function (c) { return c.value; });
+    var bad = [
+      flag('area', areas.length === 0), flag('name', !val('name')), flag('brand', !val('brand')),
+      flag('link', !val('link')), flag('industry', !val('industry'))
+    ];
+    var firstBad = ['area', 'name', 'brand', 'link', 'industry'][bad.indexOf(true)];
+    if (firstBad) { $('e-' + firstBad).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    var lines = [
+      'Hi Atharv, I\'d like a free audit.', '',
+      'Name: ' + val('name'),
+      'Brand: ' + val('brand'),
+      'Find us at: ' + val('link'),
+      'Audit: ' + areas.join(', '),
+      'Industry: ' + val('industry')
+    ];
+    if (val('niche')) lines.push('Niche: ' + val('niche'));
+    if (val('stage')) lines.push('Stage: ' + val('stage'));
+    if (val('market')) lines.push('Market: ' + val('market'));
+    if (val('pain')) lines.push('', 'What\'s annoying me: ' + val('pain'));
+    lines.push('', '(Came from: ' + fromLabel + ')');
+    window.open('https://wa.me/' + NUM + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+  f.addEventListener('change', function (e) {
+    if (e.target.name === 'area') flag('area', false);
+    if (e.target.id === 'industry' && val('industry')) flag('industry', false);
+  });
+  f.addEventListener('input', function (e) {
+    if (['name', 'brand', 'link'].indexOf(e.target.id) > -1 && val(e.target.id)) flag(e.target.id, false);
+  });
+})();
+</script>
+</body>
+</html>
