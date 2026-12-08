@@ -110,3 +110,7 @@ mark { background: var(--tag); color: var(--ink); padding: 0 .12em; }
 .contact .btn:hover { box-shadow: 4px 4px 0 #fff; }
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 72px; padding-top: 22px; border-top: 1px solid #33363d; font-size: 14px; color: #8C9098; }
 .foot a { color: #C9CCD2; }
+
+/* Highlights in headlines: start below the line above, so descenders (p, g, y) stay readable */
+h1 mark, h2 mark { background: linear-gradient(to bottom, transparent 24%, var(--tag) 24%, var(--tag) 97%, transparent 97%); padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.a-head h1, .r-hero h1 { line-height: 1.06; }
