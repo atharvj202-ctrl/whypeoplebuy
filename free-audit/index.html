@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/research/research.css">
+<link rel="stylesheet" href="/assets/audit.css">
 <style>
 .fa-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: start; }
 @media (max-width: 900px) { .fa-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
@@ -59,6 +60,7 @@
 .fa-side details p { margin: 8px 0 0; color: var(--body); font-size: 15.5px; }
 .r-hero .lede { max-width: 640px; }
 </style>
+<script src="/assets/track.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -156,6 +158,32 @@
 
         <fieldset class="two">
           <div>
+            <label class="q" for="role">You are…<span class="req">Required</span></label>
+            <select id="role">
+              <option value="">Pick one</option>
+              <option>Founder / co-founder</option>
+              <option>Marketing or brand lead, in-house</option>
+              <option>Agency or freelancer</option>
+              <option>Just curious (honesty appreciated)</option>
+            </select>
+            <p class="err" id="e-role">Tell me who I’m talking to.</p>
+          </div>
+          <div>
+            <label class="q" for="budget">Monthly marketing budget</label>
+            <select id="budget">
+              <option value="">Pick one</option>
+              <option>Not spending yet</option>
+              <option>Under ₹25K / AED 1K</option>
+              <option>₹25K–1L / AED 1K–4K</option>
+              <option>Above ₹1L / AED 4K</option>
+              <option>Rather not say</option>
+            </select>
+            <span class="hint" style="margin:8px 0 0">Not a sales trap. It just changes what I’d recommend.</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="two">
+          <div>
             <label class="q" for="market">Main market</label>
             <select id="market">
               <option value="">Pick one</option>
@@ -234,9 +262,9 @@
     var areas = Array.prototype.map.call(f.querySelectorAll('input[name=area]:checked'), function (c) { return c.value; });
     var bad = [
       flag('area', areas.length === 0), flag('name', !val('name')), flag('brand', !val('brand')),
-      flag('link', !val('link')), flag('industry', !val('industry'))
+      flag('link', !val('link')), flag('industry', !val('industry')), flag('role', !val('role'))
     ];
-    var firstBad = ['area', 'name', 'brand', 'link', 'industry'][bad.indexOf(true)];
+    var firstBad = ['area', 'name', 'brand', 'link', 'industry', 'role'][bad.indexOf(true)];
     if (firstBad) { $('e-' + firstBad).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     var lines = [
       'Hi Atharv, I\'d like a free audit.', '',
@@ -244,18 +272,22 @@
       'Brand: ' + val('brand'),
       'Find us at: ' + val('link'),
       'Audit: ' + areas.join(', '),
-      'Industry: ' + val('industry')
+      'Industry: ' + val('industry'),
+      'Role: ' + val('role')
     ];
+    if (val('budget')) lines.push('Budget: ' + val('budget'));
     if (val('niche')) lines.push('Niche: ' + val('niche'));
     if (val('stage')) lines.push('Stage: ' + val('stage'));
     if (val('market')) lines.push('Market: ' + val('market'));
     if (val('pain')) lines.push('', 'What\'s annoying me: ' + val('pain'));
     lines.push('', '(Came from: ' + fromLabel + ')');
+    if (window.wpbTrack) wpbTrack('lead', { content_name: 'Free audit', from: fromLabel });
     window.open('https://wa.me/' + NUM + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
   f.addEventListener('change', function (e) {
     if (e.target.name === 'area') flag('area', false);
     if (e.target.id === 'industry' && val('industry')) flag('industry', false);
+    if (e.target.id === 'role' && val('role')) flag('role', false);
   });
   f.addEventListener('input', function (e) {
     if (['name', 'brand', 'link'].indexOf(e.target.id) > -1 && val(e.target.id)) flag(e.target.id, false);
