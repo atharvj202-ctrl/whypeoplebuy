@@ -2,7 +2,7 @@
    Paste your IDs below. While both are empty, nothing loads and no notice shows. */
 (function () {
   var META_PIXEL_ID = '1658395439025859';   // e.g. '123456789012345'
-  var GA_ID = '';           // e.g. 'G-XXXXXXXXXX'
+  var GA_ID = 'G-Z82VQ5KQ80';           // e.g. 'G-XXXXXXXXXX'
 
   var KEY = 'wpb-consent';
   var queue = [];
