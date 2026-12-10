@@ -205,8 +205,9 @@
           <textarea id="pain" placeholder="e.g. 10K followers, 3 sales a month. Please explain."></textarea>
         </fieldset>
 
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn send" type="submit">Send my audit request on WhatsApp</button>
-        <p class="small">Opens WhatsApp with your answers filled in. You just hit send.</p>
+        <p class="small">Opens WhatsApp with your answers filled in. You just hit send.<br>Your answers are also saved so I can follow up. Nothing else.</p>
       </form>
 
       <aside class="fa-side">
@@ -244,11 +245,12 @@
 <script>
 (function () {
   var NUM = '919763139329';
+  var SHEET_URL = ''; // Lead tracker web app link (Google Apps Script). Empty = WhatsApp only.
   var PAGES = {
     'home': 'Homepage', 'research': 'Research page', 'genz-travel': 'Gen Z travel breakdown', 'ai-search': 'AI search breakdown',
     'linkedin-case': 'LinkedIn company page case', 'dry-fruits-case': 'Dry fruits case',
     'plant-protein-case': 'Plant protein case', 'events-case': 'Events platform case',
-    'pet-fashion-case': 'Pet fashion case', 'instagram': 'Instagram', 'linkedin': 'LinkedIn'
+    'pet-fashion-case': 'Pet fashion case', 'ad1': 'Ad 1', 'ad2': 'Ad 2', 'ad3': 'Ad 3', 'ad4': 'Ad 4', 'instagram': 'Instagram', 'linkedin': 'LinkedIn'
   };
   var params = new URLSearchParams(location.search);
   var from = params.get('from') || params.get('utm_source') || '';
@@ -281,6 +283,16 @@
     if (val('market')) lines.push('Market: ' + val('market'));
     if (val('pain')) lines.push('', 'What\'s annoying me: ' + val('pain'));
     lines.push('', '(Came from: ' + fromLabel + ')');
+    if (SHEET_URL && navigator.sendBeacon) {
+      try {
+        navigator.sendBeacon(SHEET_URL, new URLSearchParams({
+          name: val('name'), brand: val('brand'), link: val('link'), areas: areas.join(', '),
+          industry: val('industry'), niche: val('niche'), stage: val('stage'), role: val('role'),
+          budget: val('budget'), market: val('market'), pain: val('pain'), from: fromLabel,
+          website: ($('website') || {}).value || ''
+        }));
+      } catch (err) {}
+    }
     if (window.wpbTrack) wpbTrack('lead', { content_name: 'Free audit', from: fromLabel });
     window.open('https://wa.me/' + NUM + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
